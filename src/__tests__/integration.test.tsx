@@ -1,11 +1,16 @@
+import { beforeAll, beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import AppPage from '@/app/app/page'
 
 jest.mock('@/lib/cv-api', () => ({
+    __esModule: true,
     extractTextFromFile: jest.fn(),
     analyzeCV: jest.fn()
-}), { virtual: true })
+}))
+
+jest.mock('@/app/app/components/pdf/PdfPreview', () => ({
+    PdfPreview: () => null
+}))
 
 jest.mock('sonner', () => ({
     toast: {
@@ -15,12 +20,43 @@ jest.mock('sonner', () => ({
     }
 }))
 
-const mockExtractTextFromFile = require('@/lib/cv-api').extractTextFromFile
-const mockAnalyzeCV = require('@/lib/cv-api').analyzeCV
+const cvApiMock = jest.requireMock('@/lib/cv-api') as {
+    extractTextFromFile: jest.Mock
+    analyzeCV: jest.Mock
+}
+
+const mockExtractTextFromFile = cvApiMock.extractTextFromFile
+const mockAnalyzeCV = cvApiMock.analyzeCV
+
+const createObjectURLMock = jest.fn(() => 'blob:mock-url')
+const revokeObjectURLMock = jest.fn()
+
+let AppPage: typeof import('@/app/app/page').default
+
+beforeAll(() => {
+    Object.defineProperty(global.URL, 'createObjectURL', {
+        writable: true,
+        configurable: true,
+        value: createObjectURLMock
+    })
+    Object.defineProperty(global.URL, 'revokeObjectURL', {
+        writable: true,
+        configurable: true,
+        value: revokeObjectURLMock
+    })
+})
+
+beforeAll(async () => {
+    AppPage = (await import('@/app/app/page')).default
+})
 
 describe('CV Assist Integration Tests', () => {
     beforeEach(() => {
         jest.clearAllMocks()
+        mockExtractTextFromFile.mockReset()
+        mockAnalyzeCV.mockReset()
+        createObjectURLMock.mockClear()
+        revokeObjectURLMock.mockClear()
     })
 
     it('should render the upload page initially', () => {
@@ -96,7 +132,7 @@ describe('CV Assist Integration Tests', () => {
                         section: 'Compétences',
                         text: 'JavaScript',
                         suggestion: 'Ajouter TypeScript dans les compétences techniques',
-                        priority: 'high',
+                        priority: 'important',
                         rationale: 'TypeScript est demandé dans l\'offre',
                         impact: 'Améliorera la correspondance avec le poste'
                     }
@@ -140,7 +176,7 @@ describe('CV Assist Integration Tests', () => {
         expect(screen.getByText('Résumé de l\'analyse')).toBeInTheDocument()
         expect(screen.getByText('Points forts')).toBeInTheDocument()
         expect(screen.getByText('Points à améliorer')).toBeInTheDocument()
-        expect(screen.getByText('Suggestions détaillées')).toBeInTheDocument()
+        expect(screen.getByText('Feuille de route des modifications')).toBeInTheDocument()
     })
 
     it('should handle errors gracefully', async () => {
