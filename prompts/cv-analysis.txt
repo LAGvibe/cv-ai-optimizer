@@ -36,7 +36,12 @@ Réponds UNIQUEMENT avec un JSON strictement valide selon la structure ci-dessou
       "priority": "critique|important|recommandé|optionnel",
       "rationale": "≤ 200 caractères ou null",
       "impact": "≤ 200 caractères ou null",
-      "exactReplacement": "formulation exacte ≤ 200 caractères ou null"
+      "exactReplacement": "formulation exacte ≤ 200 caractères ou null",
+      "anchor": {
+        "quote": "citation exacte du CV ≤ 200 caractères",
+        "pageHint": 1,
+        "sectionHint": "indice de section ou null"
+      }
     }
   ],
   "missingSkills": ["Compétence manquante 1", "Compétence manquante 2"],
@@ -78,6 +83,8 @@ CONTRAINTES STRICTES
 - Suggestions ≤ 5 éléments (prioriser les plus critiques).  
 - Si aucune compétence ne manque, utiliser "missingSkills": [].  
 - Les champs rationale, impact, exactReplacement doivent toujours exister (valeur null si indisponible).  
+- Chaque suggestion doit contenir un objet anchor avec : quote (extrait exact du CV), pageHint (numéro si identifiable sinon null) et sectionHint (indice concis ou null).  
+- Utiliser anchor.quote pour pointer un passage réellement présent dans le CV (aucun texte inventé).  
 - Toujours corriger les fautes de langue en priorité.  
 - Respecter la concision : pas de paragraphes entiers, uniquement extraits ciblés.  
-- Maintenir la réponse totale strictement < 4000 tokens ; réduire le contenu (ex. suggestions) si nécessaire.  
+- Viser une réponse totale < 3800 tokens (hard limit absolu : 4000) ; réduire le contenu (ex. suggestions) si nécessaire.  

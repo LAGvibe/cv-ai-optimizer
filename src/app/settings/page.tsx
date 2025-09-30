@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { FileText, ArrowLeft, Github, Mail, Info } from "lucide-react";
 
 export default function SettingsPage(): React.JSX.Element {

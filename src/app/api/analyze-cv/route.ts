@@ -4,27 +4,60 @@ import { withRateLimit } from "@/lib/rate-limit";
 import { CVAnalysisSchema } from "@/types/cv-analysis";
 import { ZodError } from "zod";
 import { getPrompt } from "@/lib/prompts";
+import { sanitizeInputText } from "@/lib/sanitize";
 
 const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 const MAX_RETRIES = 3;
 const RETRY_BASE_DELAY = 1000;
-const MAX_CV_CHARS = 3500;
-const MAX_JOB_DESCRIPTION_CHARS = 2500;
-const MAX_TOTAL_TOKENS = 10000;
+const MAX_CV_CHARS = 5000;
+const MAX_JOB_DESCRIPTION_CHARS = 3000;
+const MAX_TOTAL_TOKENS = 12000;
 const MAX_COMPLETION_TOKENS = 4000;
 
+const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+type ErrorWithOptionalCode = {
+    message?: unknown;
+    code?: unknown;
+};
+
+const extractErrorDetails = (error: unknown): { message: string; code?: string } => {
+    if (typeof error === "string") {
+        return { message: error };
+    }
+
+    if (error instanceof Error) {
+        const candidate = error as ErrorWithOptionalCode;
+        const codeValue = typeof candidate.code === "string" ? candidate.code : undefined;
+        return {
+            message: error.message,
+            code: codeValue,
+        };
+    }
+
+    if (typeof error === "object" && error !== null) {
+        const candidate = error as ErrorWithOptionalCode;
+        const message = typeof candidate.message === "string" ? candidate.message : "";
+        const code = typeof candidate.code === "string" ? candidate.code : undefined;
+        return { message, code };
+    }
+
+    return { message: "" };
+};
+
 async function retryWithBackoff<T>(fn: () => Promise<T>) {
-    let lastErr: any;
+    let lastErr: unknown;
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
         try {
             return await fn();
-        } catch (err: any) {
+        } catch (err) {
             lastErr = err;
-            const msg = (err?.message ?? "") + " " + (err?.code ?? "");
-            if (/(api key|authentication|invalid_request|quota|billing)/i.test(msg)) throw err;
+            const { message, code } = extractErrorDetails(err);
+            const combined = `${message ?? ""} ${code ?? ""}`.trim();
+            if (/(api key|authentication|invalid_request|quota|billing)/i.test(combined)) throw err;
             if (attempt === MAX_RETRIES) throw lastErr;
-            await new Promise((r) => setTimeout(r, RETRY_BASE_DELAY * 2 ** attempt));
+            await delay(RETRY_BASE_DELAY * 2 ** attempt);
         }
     }
     throw lastErr;
@@ -32,7 +65,11 @@ async function retryWithBackoff<T>(fn: () => Promise<T>) {
 
 async function analyzeCVHandler(request: NextRequest) {
     try {
-        const { cvText, jobDescription } = await request.json();
+        const payload = await request.json();
+        const rawCvText = (payload as { cvText?: unknown })?.cvText;
+        const rawJobDescription = (payload as { jobDescription?: unknown })?.jobDescription;
+        const cvText = sanitizeInputText(rawCvText, { collapseWhitespace: false });
+        const jobDescription = sanitizeInputText(rawJobDescription, { collapseWhitespace: false });
 
         if (!cvText || !jobDescription)
             return NextResponse.json({ error: "CV et description du poste requis" }, { status: 400 });
@@ -103,8 +140,11 @@ async function analyzeCVHandler(request: NextRequest) {
             content = (rawContent as Array<unknown>)
                 .map((part) => {
                     if (typeof part === "string") return part;
-                    if (part && typeof part === "object" && "text" in part && typeof (part as any).text === "string") {
-                        return (part as any).text;
+                    if (part && typeof part === "object" && "text" in part) {
+                        const textValue = (part as { text?: unknown }).text;
+                        if (typeof textValue === "string") {
+                            return textValue;
+                        }
                     }
                     return "";
                 })
@@ -159,9 +199,10 @@ async function analyzeCVHandler(request: NextRequest) {
             api: "chat.completions",
             version: "structured-v1",
         });
-    } catch (error: any) {
+    } catch (error) {
         console.error("Erreur analyse CV:", error);
-        const msg = (error?.message ?? "") + " " + (error?.code ?? "");
+        const { message, code } = extractErrorDetails(error);
+        const msg = `${message ?? ""} ${code ?? ""}`.trim();
 
         if (error instanceof SyntaxError) {
             return NextResponse.json(

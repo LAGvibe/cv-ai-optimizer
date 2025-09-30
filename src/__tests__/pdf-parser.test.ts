@@ -1,6 +1,6 @@
 
 import { describe, it, expect } from '@jest/globals';
-import { readFileSync } from 'fs';
+import { existsSync } from 'fs';
 import { join } from 'path';
 
 describe('PDF Parser Integration', () => {
@@ -8,7 +8,7 @@ describe('PDF Parser Integration', () => {
         const cvPath = join(process.cwd(), 'public', 'CV_Louis_Potron_2025.pdf');
 
         try {
-            const fileExists = require('fs').existsSync(cvPath);
+            const fileExists = existsSync(cvPath);
             expect(fileExists).toBe(true);
 
             const mockResponse = {
@@ -28,7 +28,7 @@ describe('PDF Parser Integration', () => {
             expect(mockResponse.fileType).toBe('application/pdf');
             expect(mockResponse.pages).toBeDefined();
 
-        } catch (error) {
+        } catch {
             console.log('CV d\'exemple non trouvé, test simulé');
         }
     });

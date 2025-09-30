@@ -2,10 +2,13 @@ import { beforeAll, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
+const mockExtractTextFromFile = jest.fn()
+const mockAnalyzeCV = jest.fn()
+
 jest.mock('@/lib/cv-api', () => ({
     __esModule: true,
-    extractTextFromFile: jest.fn(),
-    analyzeCV: jest.fn()
+    extractTextFromFile: mockExtractTextFromFile,
+    analyzeCV: mockAnalyzeCV
 }))
 
 jest.mock('@/app/app/components/pdf/PdfPreview', () => ({
@@ -19,14 +22,6 @@ jest.mock('sonner', () => ({
         error: jest.fn()
     }
 }))
-
-const cvApiMock = jest.requireMock('@/lib/cv-api') as {
-    extractTextFromFile: jest.Mock
-    analyzeCV: jest.Mock
-}
-
-const mockExtractTextFromFile = cvApiMock.extractTextFromFile
-const mockAnalyzeCV = cvApiMock.analyzeCV
 
 const createObjectURLMock = jest.fn(() => 'blob:mock-url')
 const revokeObjectURLMock = jest.fn()
@@ -53,8 +48,6 @@ beforeAll(async () => {
 describe('CV Assist Integration Tests', () => {
     beforeEach(() => {
         jest.clearAllMocks()
-        mockExtractTextFromFile.mockReset()
-        mockAnalyzeCV.mockReset()
         createObjectURLMock.mockClear()
         revokeObjectURLMock.mockClear()
     })

@@ -14,11 +14,11 @@ const JD_PATH = path.join(ROOT_DIR, "test", "data", "job-description.txt");
 const PROMPT_PATH = path.join(ROOT_DIR, "prompts", "cv-analysis.txt");
 const ENV_PATH = path.join(ROOT_DIR, ".env.local");
 
-const MAX_CV_CHARS = 3500;
-const MAX_JD_CHARS = 2500;
-const MAX_TOTAL_TOKENS = 4000;
+const MAX_CV_CHARS = 5000;
+const MAX_JD_CHARS = 3000;
+const MAX_TOTAL_TOKENS = 12000;
 const DRY_RUN = process.argv.includes("--dry-run");
-const MAX_COMPLETION_TOKENS = 1500;
+const MAX_COMPLETION_TOKENS = 4000;
 
 function loadEnvFromFile(filePath) {
     if (!existsSync(filePath)) return;
@@ -49,6 +49,12 @@ function loadEnvFromFile(filePath) {
 
 loadEnvFromFile(ENV_PATH);
 
+const CVSuggestionAnchorSchema = z.object({
+    quote: z.string().min(1, "Anchor quote is required").max(220, "Anchor quote is too long"),
+    pageHint: z.number().int().min(1).max(40).nullable().optional(),
+    sectionHint: z.string().min(1).max(80).nullable().optional(),
+});
+
 const CVSuggestionSchema = z.object({
     type: z.enum(["add", "remove", "improve", "rewrite", "correct"]),
     section: z.string().min(1, "Section is required"),
@@ -58,6 +64,7 @@ const CVSuggestionSchema = z.object({
     rationale: z.string().nullable().optional(),
     impact: z.string().nullable().optional(),
     exactReplacement: z.string().nullable().optional(),
+    anchor: CVSuggestionAnchorSchema,
 });
 
 const DetailedMetricsSchema = z.object({
@@ -197,7 +204,7 @@ async function main() {
         });
         throw new Error(
             `La réponse dépasse la limite globale de ${MAX_TOTAL_TOKENS} tokens. ` +
-                "Réduis la taille du CV ou de la fiche de poste, ou laisse l'IA fournir moins de suggestions."
+            "Réduis la taille du CV ou de la fiche de poste, ou laisse l'IA fournir moins de suggestions."
         );
     }
 
@@ -215,7 +222,7 @@ async function main() {
         console.warn("[run-sample-analysis] Attention: la réponse a été tronquée par la limite de tokens.");
         throw new Error(
             `La réponse a dépassé la limite de ${MAX_COMPLETION_TOKENS} tokens. ` +
-                "Augmente MAX_COMPLETION_TOKENS ou raccourcis le CV / la fiche de poste avant de relancer."
+            "Augmente MAX_COMPLETION_TOKENS ou raccourcis le CV / la fiche de poste avant de relancer."
         );
     }
 

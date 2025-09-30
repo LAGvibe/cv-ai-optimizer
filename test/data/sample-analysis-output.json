@@ -19,7 +19,12 @@
       "priority": "critique",
       "rationale": "Première impression : le titre doit refléter l'objectif 'Responsable produit IA' et être lisible.",
       "impact": "Augmente la clarté du CV et l'adéquation au poste visé, attire l'attention du recruteur.",
-      "exactReplacement": "Louis POTRON — Ingénieur Big Data & Machine Learning | Candidat Responsable Produit IA (FR/EN)\nParis • +33 6 70 44 79 86 • louis.potron.oe@gmail.com"
+      "exactReplacement": "Louis POTRON — Ingénieur Big Data & Machine Learning | Candidat Responsable Produit IA (FR/EN)\nParis • +33 6 70 44 79 86 • louis.potron.oe@gmail.com",
+      "anchor": {
+        "quote": "Louis POTRON Diplômé Master 2, Trilingue Majeure Big Data & Machine Learning",
+        "pageHint": 1,
+        "sectionHint": "En-tête"
+      }
     },
     {
       "type": "improve",
@@ -29,7 +34,12 @@
       "priority": "important",
       "rationale": "Le rôle visé est produit ; un pitch synthétique montre l'adéquation stratégique du candidat.",
       "impact": "Permet au recruteur de comprendre rapidement la motivation produit et le positionnement IA.",
-      "exactReplacement": "Profil : Ingénieur Big Data & IA, 3+ ans d'expérience technique en ML et API. Je souhaite évoluer en Responsable Produit IA, bilingue FR/EN, expert en prompt engineering et intégration d'APIs."
+      "exactReplacement": "Profil : Ingénieur Big Data & IA, 3+ ans d'expérience technique en ML et API. Je souhaite évoluer en Responsable Produit IA, bilingue FR/EN, expert en prompt engineering et intégration d'APIs.",
+      "anchor": {
+        "quote": "Aucun résumé synthétique en début de CV",
+        "pageHint": 1,
+        "sectionHint": "Résumé"
+      }
     },
     {
       "type": "rewrite",
@@ -39,7 +49,12 @@
       "priority": "important",
       "rationale": "Le poste requiert pilotage de roadmap et coordination d'une squad ; il faut démontrer ces compétences.",
       "impact": "Augmente la crédibilité pour un rôle de PM et compense le manque d'ancienneté produit.",
-      "exactReplacement": "Responsable produit (MVP) : défini le cahier des charges, coordonné design & marketing, géré backlog et releases; livré l'app Flutter iOS/Android. KPIs : utilisateurs actifs [insérer], taux de rétention [insérer]."
+      "exactReplacement": "Responsable produit (MVP) : défini le cahier des charges, coordonné design & marketing, géré backlog et releases; livré l'app Flutter iOS/Android. KPIs : utilisateurs actifs [insérer], taux de rétention [insérer].",
+      "anchor": {
+        "quote": "Mission Entrepreneur : Développement d’une application mobile à destination des clients viticulteurs",
+        "pageHint": 1,
+        "sectionHint": "SOUSLIKOFF"
+      }
     },
     {
       "type": "add",
@@ -49,7 +64,12 @@
       "priority": "recommandé",
       "rationale": "Fiche de poste demande conformité RGPD et éthique ; absence nuit à la candidature.",
       "impact": "Montre capacité à garantir conformité et à définir indicateurs de succès produit.",
-      "exactReplacement": "Compétences complémentaires : RGPD & gouvernance des données, éthique IA, définition KPIs/OKR, A/B testing, validation produit."
+      "exactReplacement": "Compétences complémentaires : RGPD & gouvernance des données, éthique IA, définition KPIs/OKR, A/B testing, validation produit.",
+      "anchor": {
+        "quote": "Aucune mention explicite RGPD ou éthique IA",
+        "pageHint": 2,
+        "sectionHint": "Compétences"
+      }
     },
     {
       "type": "improve",
@@ -59,7 +79,12 @@
       "priority": "recommandé",
       "rationale": "Le recrutement cherche coordination en squad ; appuyer la collaboration et l'impact technique est utile.",
       "impact": "Renforce la démonstration d'aptitudes à travailler en équipe pluridisciplinaire et à livrer valeur.",
-      "exactReplacement": "Ingénieur Front‑end (CPL9) — Développé front Angular et pipelines de tests (Serenity, Robot); coordonné avec QA et PO en agile; automatisation réduisant régressions et accélérant releases."
+      "exactReplacement": "Ingénieur Front‑end (CPL9) — Développé front Angular et pipelines de tests (Serenity, Robot); coordonné avec QA et PO en agile; automatisation réduisant régressions et accélérant releases.",
+      "anchor": {
+        "quote": "développement partie front-end avec le framework Angular et de tests automatisés",
+        "pageHint": 2,
+        "sectionHint": "BNP Paribas"
+      }
     }
   ],
   "missingSkills": [

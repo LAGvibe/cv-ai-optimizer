@@ -1,4 +1,5 @@
 import { AnalysisResponse, TextExtractionResponse, AnalysisError } from '@/types/cv-analysis';
+import { sanitizeInputText } from '@/lib/sanitize';
 
 export async function extractTextFromFile(file: File): Promise<TextExtractionResponse> {
     const formData = new FormData();
@@ -22,14 +23,21 @@ export async function extractTextFromFile(file: File): Promise<TextExtractionRes
 }
 
 export async function analyzeCV(cvText: string, jobDescription: string): Promise<AnalysisResponse> {
+    const sanitizedCvText = sanitizeInputText(cvText, { collapseWhitespace: false });
+    const sanitizedJobDescription = sanitizeInputText(jobDescription, { collapseWhitespace: false });
+
+    if (!sanitizedCvText || !sanitizedJobDescription) {
+        throw new Error('Le contenu fourni semble vide après nettoyage.');
+    }
+
     const response = await fetch('/api/analyze-cv', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-            cvText,
-            jobDescription,
+            cvText: sanitizedCvText,
+            jobDescription: sanitizedJobDescription,
         }),
     });
 

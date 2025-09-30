@@ -1,3 +1,5 @@
+import { describe, expect, it } from '@jest/globals'
+
 import { CVAnalysisSchema, CVSuggestionSchema, DetailedMetricsSchema } from '../cv-analysis'
 
 describe('CV Analysis Types', () => {
@@ -10,7 +12,12 @@ describe('CV Analysis Types', () => {
         suggestion: 'Ajouter TypeScript dans les compétences techniques',
         priority: 'important',
         rationale: 'TypeScript est demandé dans l\'offre',
-        impact: 'Améliorera la correspondance avec le poste'
+        impact: 'Améliorera la correspondance avec le poste',
+        anchor: {
+          quote: 'JavaScript',
+          pageHint: null,
+          sectionHint: null
+        }
       }
 
       expect(() => CVSuggestionSchema.parse(validSuggestion)).not.toThrow()
@@ -22,7 +29,12 @@ describe('CV Analysis Types', () => {
         section: 'Compétences',
         text: 'JavaScript',
         suggestion: 'Test suggestion',
-        priority: 'important'
+        priority: 'important',
+        anchor: {
+          quote: 'JavaScript',
+          pageHint: null,
+          sectionHint: null
+        }
       }
 
       expect(() => CVSuggestionSchema.parse(invalidSuggestion)).toThrow()
@@ -34,7 +46,12 @@ describe('CV Analysis Types', () => {
         section: '',
         text: 'JavaScript',
         suggestion: 'Test suggestion',
-        priority: 'important'
+        priority: 'important',
+        anchor: {
+          quote: 'JavaScript',
+          pageHint: null,
+          sectionHint: null
+        }
       }
 
       expect(() => CVSuggestionSchema.parse(invalidSuggestion)).toThrow()
@@ -46,7 +63,12 @@ describe('CV Analysis Types', () => {
         section: 'Compétences',
         text: 'JavaScript',
         suggestion: 'Short',
-        priority: 'important'
+        priority: 'important',
+        anchor: {
+          quote: 'JavaScript',
+          pageHint: null,
+          sectionHint: null
+        }
       }
 
       expect(() => CVSuggestionSchema.parse(invalidSuggestion)).toThrow()
@@ -59,7 +81,12 @@ describe('CV Analysis Types', () => {
         text: 'gestion d\'équipe',
         suggestion: 'Remplacer par une formulation plus précise',
         priority: 'critique',
-        exactReplacement: 'leadership d\'équipe de 5 développeurs'
+        exactReplacement: 'leadership d\'équipe de 5 développeurs',
+        anchor: {
+          quote: 'gestion d\'équipe',
+          pageHint: 2,
+          sectionHint: 'Expérience professionnelle'
+        }
       }
 
       expect(() => CVSuggestionSchema.parse(validSuggestion)).not.toThrow()
@@ -74,7 +101,12 @@ describe('CV Analysis Types', () => {
           section: 'Test',
           text: 'Test text',
           suggestion: 'Test suggestion with enough characters',
-          priority
+          priority,
+          anchor: {
+            quote: 'Test text',
+            pageHint: null,
+            sectionHint: null
+          }
         }
         expect(() => CVSuggestionSchema.parse(suggestion)).not.toThrow()
       })
@@ -150,7 +182,12 @@ describe('CV Analysis Types', () => {
             section: 'Compétences',
             text: 'JavaScript',
             suggestion: 'Ajouter TypeScript dans les compétences',
-            priority: 'important'
+            priority: 'important',
+            anchor: {
+              quote: 'JavaScript',
+              pageHint: null,
+              sectionHint: 'Compétences techniques'
+            }
           }
         ],
         missingSkills: ['Jest', 'Cypress'],
@@ -200,7 +237,12 @@ describe('CV Analysis Types', () => {
             section: 'Test',
             text: 'Test text',
             suggestion: 'Test suggestion with enough characters',
-            priority: 'important'
+            priority: 'important',
+            anchor: {
+              quote: 'Test text',
+              pageHint: null,
+              sectionHint: null
+            }
           }
         ],
         missingSkills: [],
@@ -222,7 +264,12 @@ describe('CV Analysis Types', () => {
             section: 'Test',
             text: 'Test text',
             suggestion: 'Test suggestion with enough characters',
-            priority: 'important'
+            priority: 'important',
+            anchor: {
+              quote: 'Test text',
+              pageHint: null,
+              sectionHint: null
+            }
           }
         ],
         missingSkills: [],
@@ -244,7 +291,12 @@ describe('CV Analysis Types', () => {
             section: 'Test',
             text: 'Test text',
             suggestion: 'Test suggestion with enough characters',
-            priority: 'important'
+            priority: 'important',
+            anchor: {
+              quote: 'Test text',
+              pageHint: null,
+              sectionHint: null
+            }
           }
         ],
         missingSkills: [],
@@ -255,4 +307,3 @@ describe('CV Analysis Types', () => {
     })
   })
 })
-

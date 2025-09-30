@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, FileText, Target, Sparkles, Settings, Star, ChevronRight } from "lucide-react";
+import { ArrowRight, FileText, Target, Sparkles, Settings, Star } from "lucide-react";
 
 export default function HomePage(): React.JSX.Element {
   return (

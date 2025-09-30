@@ -19,7 +19,9 @@ interface MockLoadingTask {
     destroy: () => void;
 }
 
-export const getDocument = (_params: { url: string }): MockLoadingTask => {
+export const getDocument = (params: { url: string }): MockLoadingTask => {
+    // Mock implementation - params.url could be used for different mock behavior
+    console.debug('Mock getDocument called with URL:', params.url);
     const createPage = (): MockPdfPage => ({
         getViewport: ({ scale }) => ({ width: 612 * scale, height: 792 * scale }),
         getTextContent: async () => ({ items: [] }),

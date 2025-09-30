@@ -1,4 +1,10 @@
 import { z } from 'zod';
+const CVSuggestionAnchorSchema = z.object({
+    quote: z.string().min(1, 'Anchor quote is required').max(220, 'Anchor quote is too long'),
+    pageHint: z.number().int().min(1).max(40).nullable().optional(),
+    sectionHint: z.string().min(1).max(80).nullable().optional(),
+});
+
 export const CVSuggestionSchema = z.object({
     type: z.enum(['add', 'remove', 'improve', 'rewrite', 'correct']),
     section: z.string().min(1, 'Section is required'),
@@ -8,6 +14,7 @@ export const CVSuggestionSchema = z.object({
     rationale: z.string().nullable().optional(),
     impact: z.string().nullable().optional(),
     exactReplacement: z.string().nullable().optional(),
+    anchor: CVSuggestionAnchorSchema,
 });
 
 export const DetailedMetricsSchema = z.object({
@@ -51,6 +58,7 @@ export const CVAnalysisSchema = z.object({
 });
 
 export type CVSuggestion = z.infer<typeof CVSuggestionSchema>;
+export type CVSuggestionAnchor = z.infer<typeof CVSuggestionAnchorSchema>;
 export type CVAnalysis = z.infer<typeof CVAnalysisSchema>;
 export type DetailedMetrics = z.infer<typeof DetailedMetricsSchema>;
 

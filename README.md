@@ -9,7 +9,7 @@ Application web moderne développée avec Next.js 15, TypeScript et Tailwind CSS
 ## ✨ Fonctionnalités actuelles
 
 - **Landing page** moderne avec design responsive
-- **Upload de fichiers** PDF, DOCX, TXT avec extraction de texte
+- **Upload de fichiers** PDF avec extraction de texte
 - **Analyse IA** avec OpenAI GPT-4o-mini pour l'optimisation de CV
 - **Suggestions détaillées** avec priorités et types d'amélioration
 - **Validation robuste** avec Zod et retry automatique
@@ -21,7 +21,7 @@ Application web moderne développée avec Next.js 15, TypeScript et Tailwind CSS
 ## 🎯 Demo rapide
 
 1. Aller sur la page d'accueil → Cliquer **"Voir la démo"**
-2. Uploader un CV (PDF, DOCX, ou TXT) ou utiliser le **CV d'exemple** fourni
+2. Uploader un CV (PDF) ou utiliser le **CV d'exemple** fourni
 3. Ajouter une description de poste
 4. Lancer l'analyse IA
 5. Consulter les suggestions détaillées
@@ -75,11 +75,10 @@ Ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 - **UI Components** : shadcn/ui
 - **Icons** : Lucide React
 - **Notifications** : Sonner
-- **IA** : OpenAI GPT-4o-mini (performant et économique)
+- **IA** : OpenAI GPT-5o-mini (performant et économique)
 - **Validation** : Zod
 - **Testing** : Jest + React Testing Library
 - **PDF Processing** : pdf-parse
-- **DOCX Processing** : mammoth
 
 ## 🧪 Tests
 
@@ -115,16 +114,33 @@ npm run test:coverage
 **Démonstration technique :**
 - Maîtrise de Next.js 15 et TypeScript
 - Intégration d'APIs externes (OpenAI)
-- Traitement de fichiers (PDF, DOCX)
+- Traitement de fichiers (PDF)
 - Architecture moderne avec App Router
 - Composants réutilisables et patterns modernes
 - UI/UX professionnelle et responsive
 
 **Fonctionnalités implémentées :**
-- Extraction de texte depuis différents formats
+- Extraction de texte depuis les fichiers PDF
 - Analyse IA avec suggestions détaillées
 - Gestion d'erreurs robuste
 - Interface intuitive et moderne
+
+## 🧭 Journal de bord
+
+- **Jour 2** : premiers essais d'extraction PDF → apparition de caractères invisibles (zéro-width) qui cassent les analyses ; décision de créer un utilitaire de nettoyage dédié.
+- **Jour 3** : itérations sur le prompt JSON. Plusieurs tests manuels ont montré que la moindre variation faisait sauter la validation Zod, d'où la structure très prescriptive conservée dans `prompts/cv-analysis.txt`.
+- **Jour 4** : mise en place de l'interface multi-étapes. Le design final vient d'un wireframe rapide Figma et de captures de l'ancienne UI pour garder la cohérence visuelle.
+
+## 🚧 Limites connues
+
+- Le réglage précis du prompt nécessite aujourd'hui beaucoup de tests manuels : vérifier chaque réponse JSON demande une analyse ligne par ligne, ce qui ralentit l'amélioration continue.
+- Le rate limiting est toujours en mémoire : un redémarrage du serveur efface l'historique d'utilisation.
+
+## 🔮 Travaux futurs
+
+- Mettre en place un espace compte payant : authentification sécurisée, abonnement Stripe, stockage persistant des CV et offres via IDs dédiés, sélection du modèle d'analyse préférée et fenêtre de préférences/règles personnalisées.
+- Ajouter un système de feedback sur chaque suggestion (bonne/mauvaise modification) pour construire un dataset d'entraînement supervisé et améliorer l'IA sur la base des retours utilisateurs.
+- Automatiser la validation du prompt (tests snapshot ou scripts de comparaison) afin de réduire le temps passé à rejouer les scénarios à la main.
 
 ---
 

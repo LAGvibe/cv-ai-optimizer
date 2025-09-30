@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import pdf from 'pdf-parse';
+import { sanitizeInputText } from '@/lib/sanitize';
 
 export async function POST(request: NextRequest) {
     try {
@@ -29,17 +30,18 @@ export async function POST(request: NextRequest) {
         }
 
         const arrayBuffer = await file.arrayBuffer();
-        const uint8Array = new Uint8Array(arrayBuffer);
+        const buffer = Buffer.from(arrayBuffer);
 
-        const pdfData = await pdf(uint8Array);
+        const pdfData = await pdf(buffer);
         const extractedText = pdfData.text;
 
         const cleanedText = extractedText
             .replace(/\s+/g, ' ')
             .replace(/\n\s*\n/g, '\n\n')
             .trim();
+        const sanitizedText = sanitizeInputText(cleanedText, { collapseWhitespace: false });
 
-        if (!cleanedText || cleanedText.length < 10) {
+        if (!sanitizedText || sanitizedText.length < 10) {
             return NextResponse.json(
                 { error: 'Impossible d\'extraire du texte du PDF. Vérifiez que le fichier contient du texte.' },
                 { status: 400 }
@@ -48,11 +50,11 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({
             success: true,
-            text: cleanedText,
+            text: sanitizedText,
             fileName: file.name,
             fileSize: file.size,
             fileType: file.type,
-            textLength: cleanedText.length,
+            textLength: sanitizedText.length,
             pages: pdfData.numpages,
             timestamp: new Date().toISOString()
         });

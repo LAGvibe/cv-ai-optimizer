@@ -1,4 +1,14 @@
 import '@testing-library/jest-dom'
+import { jest } from '@jest/globals'
+import React from 'react'
+
+const createMockLink = () => {
+    const MockNextLink = ({ children, href, ...props }) => {
+        return React.createElement('a', { href, ...props }, children)
+    }
+    MockNextLink.displayName = 'MockNextLink'
+    return MockNextLink
+}
 
 jest.mock('next/navigation', () => ({
     useRouter() {
@@ -19,15 +29,10 @@ jest.mock('next/navigation', () => ({
     },
 }))
 
-jest.mock('next/link', () => {
-    return ({ children, href, ...props }) => {
-        return (
-            <a href={href} {...props}>
-                {children}
-            </a>
-        )
-    }
-})
+jest.mock('next/link', () => ({
+    __esModule: true,
+    default: createMockLink(),
+}))
 
 process.env.OPENAI_API_KEY = 'test-api-key'
 process.env.NODE_ENV = 'test'

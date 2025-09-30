@@ -1,3 +1,5 @@
+import { describe, expect, it } from '@jest/globals'
+
 import { cn } from '../utils'
 
 describe('Utils', () => {
@@ -25,4 +27,3 @@ describe('Utils', () => {
     })
   })
 })
-

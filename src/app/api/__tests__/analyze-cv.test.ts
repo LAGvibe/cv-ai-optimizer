@@ -1,4 +1,7 @@
+import { beforeEach, describe, expect, it, jest } from '@jest/globals'
 import { NextRequest } from 'next/server'
+
+import { POST } from '../analyze-cv/route'
 
 const NextResponse = {
     json: jest.fn((data, init) => ({
@@ -8,30 +11,28 @@ const NextResponse = {
     }))
 }
 
-jest.mock('openai', () => {
-    return {
-        __esModule: true,
-        default: jest.fn().mockImplementation(() => ({
-            chat: {
-                completions: {
-                    create: jest.fn()
-                }
+jest.mock('openai', () => ({
+    __esModule: true,
+    default: jest.fn().mockImplementation(() => ({
+        chat: {
+            completions: {
+                create: jest.fn()
             }
-        }))
-    }
-})
+        }
+    }))
+}))
 
 jest.mock('@/lib/rate-limit', () => ({
-    withRateLimit: (handler: any) => handler
+    withRateLimit: (handler: unknown) => handler
 }), { virtual: true })
 
 jest.mock('../analyze-cv/route', () => ({
     POST: jest.fn()
 }))
 
+const mockedPost = POST as unknown as jest.Mock;
+
 describe('/api/analyze-cv', () => {
-    const mockOpenAI = require('openai').default
-    const { POST } = require('../analyze-cv/route')
 
     beforeEach(() => {
         jest.clearAllMocks()
@@ -43,12 +44,12 @@ describe('/api/analyze-cv', () => {
             body: JSON.stringify({ jobDescription: 'Test job' })
         })
 
-        POST.mockResolvedValue(NextResponse.json(
+        mockedPost.mockResolvedValue(NextResponse.json(
             { error: 'CV et description du poste requis' },
             { status: 400 }
         ))
 
-        const response = await POST(request)
+        const response = await mockedPost(request)
         const data = await response.json()
 
         expect(response.status).toBe(400)
@@ -61,12 +62,12 @@ describe('/api/analyze-cv', () => {
             body: JSON.stringify({ cvText: 'Test CV' })
         })
 
-        POST.mockResolvedValue(NextResponse.json(
+        mockedPost.mockResolvedValue(NextResponse.json(
             { error: 'CV et description du poste requis' },
             { status: 400 }
         ))
 
-        const response = await POST(request)
+        const response = await mockedPost(request)
         const data = await response.json()
 
         expect(response.status).toBe(400)
@@ -82,12 +83,12 @@ describe('/api/analyze-cv', () => {
             })
         })
 
-        POST.mockResolvedValue(NextResponse.json(
+        mockedPost.mockResolvedValue(NextResponse.json(
             { error: 'Le CV semble trop court' },
             { status: 400 }
         ))
 
-        const response = await POST(request)
+        const response = await mockedPost(request)
         const data = await response.json()
 
         expect(response.status).toBe(400)
@@ -103,12 +104,12 @@ describe('/api/analyze-cv', () => {
             })
         })
 
-        POST.mockResolvedValue(NextResponse.json(
+        mockedPost.mockResolvedValue(NextResponse.json(
             { error: 'La description du poste semble trop courte' },
             { status: 400 }
         ))
 
-        const response = await POST(request)
+        const response = await mockedPost(request)
         const data = await response.json()
 
         expect(response.status).toBe(400)
@@ -124,12 +125,12 @@ describe('/api/analyze-cv', () => {
             })
         })
 
-        POST.mockResolvedValue(NextResponse.json(
+        mockedPost.mockResolvedValue(NextResponse.json(
             { error: 'Configuration API invalide' },
             { status: 500 }
         ))
 
-        const response = await POST(request)
+        const response = await mockedPost(request)
         const data = await response.json()
 
         expect(response.status).toBe(500)
@@ -145,12 +146,12 @@ describe('/api/analyze-cv', () => {
             })
         })
 
-        POST.mockResolvedValue(NextResponse.json(
+        mockedPost.mockResolvedValue(NextResponse.json(
             { error: 'Quota API dépassé' },
             { status: 429 }
         ))
 
-        const response = await POST(request)
+        const response = await mockedPost(request)
         const data = await response.json()
 
         expect(response.status).toBe(429)
@@ -166,12 +167,12 @@ describe('/api/analyze-cv', () => {
             })
         })
 
-        POST.mockResolvedValue(NextResponse.json(
+        mockedPost.mockResolvedValue(NextResponse.json(
             { error: 'Erreur lors de l\'analyse du CV' },
             { status: 500 }
         ))
 
-        const response = await POST(request)
+        const response = await mockedPost(request)
         const data = await response.json()
 
         expect(response.status).toBe(500)
@@ -200,7 +201,12 @@ describe('/api/analyze-cv', () => {
                     suggestion: 'Ajouter TypeScript dans les compétences techniques',
                     priority: 'important',
                     rationale: 'TypeScript est demandé dans l\'offre',
-                    impact: 'Améliorera la correspondance avec le poste'
+                    impact: 'Améliorera la correspondance avec le poste',
+                    anchor: {
+                        quote: 'JavaScript',
+                        pageHint: null,
+                        sectionHint: 'Compétences'
+                    }
                 }
             ],
             missingSkills: ['Jest', 'Cypress'],
@@ -213,12 +219,12 @@ describe('/api/analyze-cv', () => {
             }
         }
 
-        POST.mockResolvedValue(NextResponse.json(
+        mockedPost.mockResolvedValue(NextResponse.json(
             { success: true, analysis: mockAnalysis },
             { status: 200 }
         ))
 
-        const response = await POST(request)
+        const response = await mockedPost(request)
         const data = await response.json()
 
         expect(response.status).toBe(200)
