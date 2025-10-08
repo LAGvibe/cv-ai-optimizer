@@ -1,8 +1,14 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, FileText, Target, Sparkles, Settings, Star } from "lucide-react";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export default function HomePage(): React.JSX.Element {
+  const t = useTranslations('home');
+  const tNav = useTranslations('navigation');
+  const tCommon = useTranslations('common');
+
   return (
     <div className="min-h-screen earth-theme" style={{ background: "linear-gradient(135deg, #fafafa 0%, #ddca7d 100%)" }}>
       {/* Enhanced Header */}
@@ -10,7 +16,7 @@ export default function HomePage(): React.JSX.Element {
         {/* Background with subtle pattern */}
         <div className="absolute inset-0 glass-effect border-b" style={{ borderColor: "var(--earth-border)" }}>
           <div className="absolute inset-0 opacity-5" style={{
-            backgroundImage: `radial-gradient(circle at 20% 50%, var(--earth-gold) 0%, transparent 50%), 
+            backgroundImage: `radial-gradient(circle at 20% 50%, var(--earth-gold) 0%, transparent 50%),
                              radial-gradient(circle at 80% 20%, var(--earth-accent) 0%, transparent 50%),
                              radial-gradient(circle at 40% 80%, var(--earth-gold-light) 0%, transparent 50%)`
           }}></div>
@@ -27,10 +33,10 @@ export default function HomePage(): React.JSX.Element {
               </div>
               <div className="flex flex-col">
                 <span className="font-bold text-xl heading-gradient" style={{ fontFamily: "var(--font-heading)" }}>
-                  CV Assist
+                  {tCommon('appName')}
                 </span>
                 <span className="text-xs" style={{ color: "var(--earth-text-muted)", fontFamily: "var(--font-body)" }}>
-                  Assistant CV
+                  {tCommon('tagline')}
                 </span>
               </div>
             </Link>
@@ -38,7 +44,7 @@ export default function HomePage(): React.JSX.Element {
             <div className="flex items-center gap-6">
               {/* Navigation breadcrumb */}
               <div className="hidden md:flex items-center gap-2 text-sm" style={{ color: "var(--earth-text-muted)" }}>
-                <span style={{ color: "var(--earth-text-secondary)" }}>Accueil</span>
+                <span style={{ color: "var(--earth-text-secondary)" }}>{tNav('home')}</span>
               </div>
 
               <div className="flex items-center gap-4">
@@ -46,10 +52,11 @@ export default function HomePage(): React.JSX.Element {
                   <Star className="w-3 h-3 icon-gold" />
                   <span className="text-xs font-medium text-gradient">MVP</span>
                 </div>
+                <LanguageSwitcher />
                 <Button asChild variant="outline" className="hover:opacity-80 transition-all duration-300 focus-ring rounded-xl" style={{ borderColor: "var(--earth-gold)", color: "var(--earth-primary)" }}>
                   <Link href="/settings">
                     <Settings className="w-4 h-4 mr-2" />
-                    Infos
+                    {tNav('info')}
                   </Link>
                 </Button>
               </div>
@@ -63,23 +70,22 @@ export default function HomePage(): React.JSX.Element {
         <div className="text-center max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-8" style={{ backgroundColor: "var(--earth-light)", color: "var(--earth-primary)" }}>
             <Sparkles className="w-4 h-4" />
-            MVP - Interface élégante et terreuse
+            {t('mvpBadge')}
           </div>
 
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6" style={{ fontFamily: "var(--font-heading)", color: "var(--earth-primary)" }}>
-            Votre assistant
-            <span className="text-transparent bg-clip-text" style={{ backgroundImage: `linear-gradient(45deg, var(--earth-gold), var(--earth-accent))` }}> CV moderne</span>
+            {t('hero.title')}
+            <span className="text-transparent bg-clip-text" style={{ backgroundImage: `linear-gradient(45deg, var(--earth-gold), var(--earth-accent))` }}>{t('hero.titleHighlight')}</span>
           </h1>
 
           <p className="text-xl mb-12 max-w-2xl mx-auto leading-relaxed" style={{ color: "var(--earth-text-muted)" }}>
-            Interface moderne et intuitive pour la gestion de vos CV.
-            Développée avec les dernières technologies web pour une expérience optimale.
+            {t('hero.subtitle')}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
             <Button asChild size="lg" className="btn-primary px-8 py-6 text-lg font-semibold focus-ring">
               <Link href="/app" className="flex items-center gap-2">
-                Voir la démo
+                {t('hero.cta')}
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>
@@ -91,24 +97,24 @@ export default function HomePage(): React.JSX.Element {
               <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: "var(--earth-light)" }}>
                 <FileText className="w-6 h-6" style={{ color: "var(--earth-gold)" }} />
               </div>
-              <h3 className="font-semibold text-lg mb-2" style={{ color: "var(--earth-primary)", fontFamily: "var(--font-heading)" }}>Interface moderne</h3>
-              <p style={{ color: "var(--earth-text-muted)" }}>Design épuré avec shadcn/ui et Tailwind CSS</p>
+              <h3 className="font-semibold text-lg mb-2" style={{ color: "var(--earth-primary)", fontFamily: "var(--font-heading)" }}>{t('features.modern.title')}</h3>
+              <p style={{ color: "var(--earth-text-muted)" }}>{t('features.modern.description')}</p>
             </div>
 
             <div className="text-center p-6">
               <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: "var(--earth-light)" }}>
                 <Target className="w-6 h-6" style={{ color: "var(--earth-accent)" }} />
               </div>
-              <h3 className="font-semibold text-lg mb-2" style={{ color: "var(--earth-primary)", fontFamily: "var(--font-heading)" }}>Next.js 15</h3>
-              <p style={{ color: "var(--earth-text-muted)" }}>App Router, TypeScript et optimisations modernes</p>
+              <h3 className="font-semibold text-lg mb-2" style={{ color: "var(--earth-primary)", fontFamily: "var(--font-heading)" }}>{t('features.nextjs.title')}</h3>
+              <p style={{ color: "var(--earth-text-muted)" }}>{t('features.nextjs.description')}</p>
             </div>
 
             <div className="text-center p-6">
               <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: "var(--earth-light)" }}>
                 <Sparkles className="w-6 h-6" style={{ color: "var(--earth-secondary)" }} />
               </div>
-              <h3 className="font-semibold text-lg mb-2" style={{ color: "var(--earth-primary)", fontFamily: "var(--font-heading)" }}>Extensible</h3>
-              <p style={{ color: "var(--earth-text-muted)" }}>Architecture prête pour futures fonctionnalités</p>
+              <h3 className="font-semibold text-lg mb-2" style={{ color: "var(--earth-primary)", fontFamily: "var(--font-heading)" }}>{t('features.extensible.title')}</h3>
+              <p style={{ color: "var(--earth-text-muted)" }}>{t('features.extensible.description')}</p>
             </div>
           </div>
         </div>
@@ -119,7 +125,7 @@ export default function HomePage(): React.JSX.Element {
         {/* Background with subtle pattern */}
         <div className="absolute inset-0 border-t" style={{ borderColor: "var(--earth-border)", backgroundColor: "var(--earth-surface-elevated)" }}>
           <div className="absolute inset-0 opacity-3" style={{
-            backgroundImage: `radial-gradient(circle at 10% 20%, var(--earth-gold) 0%, transparent 50%), 
+            backgroundImage: `radial-gradient(circle at 10% 20%, var(--earth-gold) 0%, transparent 50%),
                              radial-gradient(circle at 90% 80%, var(--earth-accent) 0%, transparent 50%),
                              radial-gradient(circle at 50% 50%, var(--earth-gold-light) 0%, transparent 50%)`
           }}></div>
@@ -135,30 +141,30 @@ export default function HomePage(): React.JSX.Element {
                 </div>
                 <div>
                   <span className="font-bold text-xl heading-gradient" style={{ fontFamily: "var(--font-heading)" }}>
-                    CV Assist
+                    {tCommon('appName')}
                   </span>
-                  <p className="text-xs" style={{ color: "var(--earth-text-muted)" }}>Version 0.1.0</p>
+                  <p className="text-xs" style={{ color: "var(--earth-text-muted)" }}>{tCommon('version')}</p>
                 </div>
               </div>
               <p className="text-sm leading-relaxed" style={{ color: "var(--earth-text-muted)" }}>
-                Interface moderne pour l'analyse de CV. Développée avec les dernières technologies web.
+                {t('footer.description')}
               </p>
             </div>
 
             {/* Quick Links */}
             <div className="text-center">
               <h4 className="font-semibold mb-6" style={{ color: "var(--earth-primary)", fontFamily: "var(--font-heading)" }}>
-                Navigation
+                {t('footer.navigation')}
               </h4>
               <div className="space-y-3">
                 <Link href="/" className="block text-sm hover:text-gradient transition-colors" style={{ color: "var(--earth-text-muted)" }}>
-                  Accueil
+                  {tNav('home')}
                 </Link>
                 <Link href="/app" className="block text-sm hover:text-gradient transition-colors" style={{ color: "var(--earth-text-muted)" }}>
-                  Application
+                  {tNav('app')}
                 </Link>
                 <Link href="/settings" className="block text-sm hover:text-gradient transition-colors" style={{ color: "var(--earth-text-muted)" }}>
-                  Paramètres
+                  {tNav('settings')}
                 </Link>
               </div>
             </div>
@@ -166,7 +172,7 @@ export default function HomePage(): React.JSX.Element {
             {/* Tech Stack */}
             <div className="text-center md:text-right">
               <h4 className="font-semibold mb-6" style={{ color: "var(--earth-primary)", fontFamily: "var(--font-heading)" }}>
-                Technologies
+                {t('footer.technologies')}
               </h4>
               <div className="space-y-2 text-sm" style={{ color: "var(--earth-text-muted)" }}>
                 <div>Next.js 15 • TypeScript</div>
@@ -180,14 +186,14 @@ export default function HomePage(): React.JSX.Element {
           <div className="border-t pt-8" style={{ borderColor: "var(--earth-border)" }}>
             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-sm" style={{ color: "var(--earth-text-muted)" }}>
-                <span>Made with</span>
+                <span>{t('footer.madeWith')}</span>
                 <span className="text-red-500 animate-pulse">❤️</span>
-                <span>• MVP Portfolio Project</span>
+                <span>{t('footer.portfolioProject')}</span>
               </div>
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-2 text-xs" style={{ color: "var(--earth-text-muted)" }}>
                   <div className="w-2 h-2 rounded-full" style={{ backgroundColor: "var(--earth-gold)" }}></div>
-                  <span>Status: Développement</span>
+                  <span>{t('footer.status')}</span>
                 </div>
               </div>
             </div>

@@ -1,0 +1,194 @@
+{
+  "common": {
+    "appName": "CV Assist",
+    "tagline": "Assistant CV",
+    "version": "Version 0.1.0",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "success": "Succès",
+    "cancel": "Annuler",
+    "continue": "Continuer",
+    "back": "Retour",
+    "next": "Suivant",
+    "finish": "Terminer",
+    "retry": "Réessayer",
+    "close": "Fermer"
+  },
+  "navigation": {
+    "home": "Accueil",
+    "app": "Application",
+    "settings": "Paramètres",
+    "info": "Infos"
+  },
+  "home": {
+    "mvpBadge": "MVP - Interface élégante et terreuse",
+    "hero": {
+      "title": "Votre assistant",
+      "titleHighlight": " CV moderne",
+      "subtitle": "Interface moderne et intuitive pour la gestion de vos CV.\nDéveloppée avec les dernières technologies web pour une expérience optimale.",
+      "cta": "Voir la démo"
+    },
+    "features": {
+      "modern": {
+        "title": "Interface moderne",
+        "description": "Design épuré avec shadcn/ui et Tailwind CSS"
+      },
+      "nextjs": {
+        "title": "Next.js 15",
+        "description": "App Router, TypeScript et optimisations modernes"
+      },
+      "extensible": {
+        "title": "Extensible",
+        "description": "Architecture prête pour futures fonctionnalités"
+      }
+    },
+    "footer": {
+      "description": "Interface moderne pour l'analyse de CV. Développée avec les dernières technologies web.",
+      "navigation": "Navigation",
+      "technologies": "Technologies",
+      "madeWith": "Made with",
+      "portfolioProject": "• MVP Portfolio Project",
+      "status": "Status: Développement"
+    }
+  },
+  "upload": {
+    "title": "Télécharger votre CV",
+    "subtitle": "Commencez par uploader votre CV au format PDF",
+    "dropzone": "Glissez-déposez votre CV ici, ou cliquez pour sélectionner",
+    "fileTypes": "PDF uniquement (max 10 MB)",
+    "exampleCv": "Utiliser le CV d'exemple",
+    "uploading": "Upload en cours...",
+    "extracting": "Extraction du texte...",
+    "success": "CV uploadé avec succès",
+    "error": "Erreur lors de l'upload",
+    "fileInfo": "{pages} page(s) • {size}",
+    "preview": "Aperçu du texte extrait"
+  },
+  "analyze": {
+    "title": "Analyser le CV",
+    "subtitle": "Ajoutez la description du poste pour obtenir des suggestions personnalisées",
+    "jobDescriptionLabel": "Description du poste",
+    "jobDescriptionPlaceholder": "Collez ici la description complète du poste...",
+    "cvPreviewLabel": "Aperçu de votre CV",
+    "analyzing": "Analyse en cours...",
+    "analyzeButton": "Lancer l'analyse",
+    "error": "Erreur lors de l'analyse",
+    "success": "Analyse terminée",
+    "rateLimitError": "Limite de requêtes atteinte. Réessayez dans {minutes} minutes.",
+    "quotaError": "Quota dépassé. Contactez l'administrateur.",
+    "tooLongError": "Le CV ou la description est trop long(e)."
+  },
+  "results": {
+    "title": "Résultats de l'analyse",
+    "subtitle": "Voici les suggestions pour améliorer votre CV",
+    "score": "Score global",
+    "improvementPotential": "Potentiel d'amélioration",
+    "summary": "Résumé",
+    "strengths": "Forces",
+    "weaknesses": "Faiblesses",
+    "suggestions": "Suggestions",
+    "missingSkills": "Compétences manquantes",
+    "jobMatch": "Correspondance au poste",
+    "technicalMatch": "Compétences techniques",
+    "experienceMatch": "Expérience",
+    "softSkillsMatch": "Soft skills",
+    "detailedMetrics": "Métriques détaillées",
+    "metrics": {
+      "experience": "Expérience",
+      "education": "Formation",
+      "softSkills": "Soft Skills",
+      "technicalSkills": "Compétences techniques"
+    },
+    "noSuggestions": "Aucune suggestion pour ce filtre.",
+    "copySuccess": "Copié dans le presse-papiers",
+    "downloadPdf": "Télécharger le PDF"
+  },
+  "suggestions": {
+    "types": {
+      "add": "Ajouter",
+      "remove": "Retirer",
+      "improve": "Améliorer",
+      "rewrite": "Réécrire",
+      "correct": "Corriger"
+    },
+    "priorities": {
+      "critique": "Critique",
+      "important": "Important",
+      "recommandé": "Recommandé",
+      "optionnel": "Optionnel"
+    },
+    "filterByType": "Filtrer par type d'action",
+    "allTypes": "Toutes",
+    "section": "Section",
+    "priority": "Priorité",
+    "rationale": "Pourquoi",
+    "impact": "Impact",
+    "replacement": "Proposition",
+    "location": "Repère dans le PDF",
+    "position": "Position"
+  },
+  "pdf": {
+    "preview": {
+      "title": "Aperçu du CV analysé",
+      "subtitle": "Visualisez le PDF original et pointez précisément les zones à retravailler.",
+      "toggleAnnotations": "Masquer les annotations",
+      "showAnnotations": "Afficher les annotations",
+      "openPdf": "Ouvrir le PDF",
+      "loading": "Chargement du PDF en cours...",
+      "error": "Erreur lors du chargement du PDF",
+      "page": "Page {number}",
+      "approximatePosition": "Position approximative pour certaines suggestions",
+      "confidence": {
+        "exact": "Alignement",
+        "partial": "Partiel",
+        "fallback": "Approximation"
+      }
+    },
+    "navigation": {
+      "title": "Navigation rapide",
+      "previous": "Précédente",
+      "next": "Suivante",
+      "reset": "Réinitialiser",
+      "current": "Suggestion {current} sur {total}",
+      "ready": "{total} suggestions prêtes à être explorées"
+    },
+    "suggestions": {
+      "title": "Suggestions ciblées ({count})",
+      "excerpt": "Extrait repéré"
+    }
+  },
+  "settings": {
+    "title": "Informations sur l'application",
+    "about": "À propos",
+    "version": "Version",
+    "technologies": "Technologies utilisées",
+    "features": "Fonctionnalités",
+    "limits": "Limites actuelles",
+    "rateLimit": "Limite de requêtes: 5 analyses par mois",
+    "noDatabase": "Pas de stockage persistant (données éphémères)",
+    "frenchOnly": "Interface en français uniquement (i18n à venir)"
+  },
+  "errors": {
+    "generic": "Une erreur est survenue",
+    "network": "Erreur réseau. Vérifiez votre connexion.",
+    "upload": {
+      "noFile": "Aucun fichier fourni",
+      "invalidType": "Type de fichier non supporté. Format accepté: PDF",
+      "tooLarge": "Fichier trop volumineux. Taille maximum: 10MB",
+      "noText": "Impossible d'extraire du texte du PDF. Vérifiez que le fichier contient du texte.",
+      "processing": "Erreur lors du traitement du fichier PDF"
+    },
+    "analysis": {
+      "required": "CV et description du poste requis",
+      "cvTooShort": "Le CV semble trop court",
+      "jobTooShort": "La description du poste semble trop courte",
+      "tooLong": "Le CV ou l'offre est trop long(ue). Réduisez la taille.",
+      "quotaExceeded": "Quota dépassé ou limite de taux atteinte.",
+      "rateLimitExceeded": "Trop de requêtes. Veuillez réessayer dans quelques minutes.",
+      "invalidResponse": "Réponse du modèle inattendue. Merci de réessayer.",
+      "apiKeyError": "Vérifiez OPENAI_API_KEY.",
+      "modelUnavailable": "Modèle indisponible. Réessayez plus tard ou basculez sur un fallback.",
+      "responseTooLarge": "La réponse de l'IA a dépassé 4000 tokens de complétion. Réduisez la taille du CV ou des suggestions, ou relancez."
+    }
+  }
+}

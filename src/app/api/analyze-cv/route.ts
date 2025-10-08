@@ -46,6 +46,15 @@ const extractErrorDetails = (error: unknown): { message: string; code?: string }
     return { message: "" };
 };
 
+/**
+ * Retry a function with exponential backoff
+ *
+ * Strategy: 1s → 2s → 4s delays between attempts
+ * Non-retryable errors: API key issues, quota exceeded, billing problems
+ *
+ * Why? Transient OpenAI API errors (rate limits, temporary outages) often
+ * succeed on retry, but auth/billing issues never will.
+ */
 async function retryWithBackoff<T>(fn: () => Promise<T>) {
     let lastErr: unknown;
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
@@ -55,8 +64,14 @@ async function retryWithBackoff<T>(fn: () => Promise<T>) {
             lastErr = err;
             const { message, code } = extractErrorDetails(err);
             const combined = `${message ?? ""} ${code ?? ""}`.trim();
+
+            // Don't retry auth/billing errors - they won't succeed
             if (/(api key|authentication|invalid_request|quota|billing)/i.test(combined)) throw err;
+
+            // Last attempt - throw the error
             if (attempt === MAX_RETRIES) throw lastErr;
+
+            // Wait before retrying: 1s, 2s, 4s (exponential backoff)
             await delay(RETRY_BASE_DELAY * 2 ** attempt);
         }
     }
@@ -68,6 +83,7 @@ async function analyzeCVHandler(request: NextRequest) {
         const payload = await request.json();
         const rawCvText = (payload as { cvText?: unknown })?.cvText;
         const rawJobDescription = (payload as { jobDescription?: unknown })?.jobDescription;
+        const locale = (payload as { locale?: string })?.locale || 'fr'; // Get locale from request, default to French
         const cvText = sanitizeInputText(rawCvText, { collapseWhitespace: false });
         const jobDescription = sanitizeInputText(rawJobDescription, { collapseWhitespace: false });
 
@@ -78,6 +94,13 @@ async function analyzeCVHandler(request: NextRequest) {
         if (jobDescription.length < 20)
             return NextResponse.json({ error: "La description du poste semble trop courte" }, { status: 400 });
 
+        /**
+         * Truncate text to prevent token limit overflow
+         *
+         * Why? Long CVs/job descriptions can exceed OpenAI's token limits,
+         * causing incomplete responses or failures. Better to truncate upfront
+         * with a clear message than to get a mid-JSON cutoff.
+         */
         const truncateText = (text: string, max: number, label: string) => {
             if (text.length <= max) return text;
             console.warn(`[CV Analysis] ${label} tronqué de ${text.length} à ${max} caractères`);
@@ -87,7 +110,9 @@ async function analyzeCVHandler(request: NextRequest) {
         const safeCvText = truncateText(cvText, MAX_CV_CHARS, "CV");
         const safeJobDescription = truncateText(jobDescription, MAX_JOB_DESCRIPTION_CHARS, "fiche de poste");
 
-        const prompt = getPrompt("cv-analysis", {
+        // Use locale-specific prompt (cv-analysis-fr or cv-analysis-en)
+        const promptName = `cv-analysis-${locale}`;
+        const prompt = getPrompt(promptName, {
             cvText: safeCvText,
             jobDescription: safeJobDescription,
             analysisDate: new Date().toISOString(),

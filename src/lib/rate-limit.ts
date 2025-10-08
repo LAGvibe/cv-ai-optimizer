@@ -5,11 +5,27 @@ interface RateLimitData {
     resetTime: number;
 }
 
+/**
+ * In-memory rate limiting storage
+ *
+ * LIMITATION: Resets on server restart (acceptable for MVP)
+ * FUTURE: Replace with Redis for persistence and multi-server support
+ *
+ * Structure: Map<IP, { count, resetTime }>
+ */
 const rateLimitStore = new Map<string, RateLimitData>();
 
+/**
+ * Rate limit configuration
+ *
+ * WHY 5 requests / 30 days?
+ * - Prevent API cost abuse from malicious users
+ * - Monthly limit prevents sustained free usage
+ * - Dev mode bypasses this for testing
+ */
 const RATE_LIMIT_CONFIG = {
     maxRequests: 5,
-    windowMs: 30 * 24 * 60 * 60 * 1000,
+    windowMs: 30 * 24 * 60 * 60 * 1000, // 30 days in milliseconds
     message: 'Quota dépassé. Limite de 5 analyses par mois par IP.',
 };
 
@@ -27,6 +43,12 @@ function getClientIP(request: NextRequest): string {
     return 'unknown';
 }
 
+/**
+ * Clean up expired rate limit entries to prevent memory leaks
+ *
+ * Called probabilistically (10% chance per request) to avoid overhead
+ * on every request while still keeping the Map size bounded.
+ */
 function cleanupExpiredEntries(): void {
     const now = Date.now();
     for (const [key, data] of rateLimitStore.entries()) {
@@ -45,6 +67,8 @@ export function checkRateLimit(request: NextRequest): {
     const clientIP = getClientIP(request);
     const now = Date.now();
 
+    // Probabilistic cleanup: 10% chance per request
+    // Balances memory management with performance
     if (Math.random() < 0.1) {
         cleanupExpiredEntries();
     }

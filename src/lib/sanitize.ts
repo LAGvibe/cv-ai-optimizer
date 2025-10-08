@@ -18,25 +18,47 @@ const DEFAULT_OPTIONS: Required<Pick<SanitizeTextOptions, 'collapseWhitespace' |
 };
 
 /**
- * Utilitaire créé après avoir ingéré des CV Canva/OCR contenant des caractères invisibles
- * et des fragments HTML. L'objectif est d'obtenir un texte stable pour le prompt et la
- * validation Zod.
- * - Strips control characters, zero-width chars, and HTML/script tags
- * - Normalizes line endings to \n
- * - Optionally collapses repeated whitespace
+ * Sanitize text extracted from PDFs to remove problematic characters
+ *
+ * HISTORY: Created after Day 2 debugging when CVs from InDesign/Canva/OCR
+ * contained invisible characters that broke JSON parsing and AI analysis.
+ *
+ * WHAT IT REMOVES:
+ * - Zero-width characters (U+200B, U+FEFF, etc.) - invisible but break JSON
+ * - Control characters (U+0000-U+001F) - non-printable
+ * - HTML/script tags - some PDF converters leave these
+ * - Line separators (U+2028, U+2029)
+ *
+ * WHY:
+ * - Ensures stable input for AI prompts
+ * - Prevents Zod validation failures
+ * - Handles PDFs from various sources (InDesign, Canva, scanned/OCR)
+ *
+ * TRADE-OFFS:
+ * - Very minimal - removed characters are truly invisible/harmful
+ * - Preserves all meaningful content
  */
 export function sanitizeInputText(value: unknown, options: SanitizeTextOptions = {}): string {
     if (typeof value !== 'string') return '';
 
     const resolvedOptions = { ...DEFAULT_OPTIONS, ...options };
 
+    // Normalize line endings (Windows \r\n → Unix \n)
     let cleaned = value.replace(/\r\n?/g, '\n');
+
+    // Remove invisible/control characters that break JSON parsing
     cleaned = cleaned.replace(CONTROL_CHAR_PATTERN, '');
     cleaned = cleaned.replace(ZERO_WIDTH_PATTERN, '');
+
+    // Remove HTML/script tags (some PDF→text converters leave these)
     cleaned = cleaned.replace(BLOCK_TAG_PATTERN, ' ');
     cleaned = cleaned.replace(HTML_COMMENT_PATTERN, ' ');
     cleaned = cleaned.replace(DANGEROUS_TAG_PATTERN, ' ');
+
+    // Normalize Unicode line separators to standard newlines
     cleaned = cleaned.replace(/\u2028|\u2029/g, '\n');
+
+    // Collapse excessive newlines (3+ → 2)
     cleaned = cleaned.replace(MULTI_NEWLINE_PATTERN, '\n\n');
 
     if (resolvedOptions.collapseWhitespace) {

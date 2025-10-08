@@ -1,8 +1,13 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/navigation";
 import { Button } from "@/components/ui/button";
 import { FileText, ArrowLeft, Github, Mail, Info } from "lucide-react";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export default function SettingsPage(): React.JSX.Element {
+    const t = useTranslations('settings');
+    const tCommon = useTranslations('common');
+    const tNav = useTranslations('navigation');
     return (
         <div className="min-h-screen" style={{ background: "linear-gradient(135deg, #fafafa 0%, #ddca7d 100%)", color: "var(--earth-text)" }}>
             {/* Modern Header */}
@@ -14,19 +19,22 @@ export default function SettingsPage(): React.JSX.Element {
                         </div>
                         <div className="flex flex-col">
                             <span className="font-bold text-xl heading-gradient" style={{ fontFamily: "var(--font-heading)" }}>
-                                CV Assist
+                                {tCommon('appName')}
                             </span>
                             <span className="text-xs" style={{ color: "var(--earth-text-muted)", fontFamily: "var(--font-body)" }}>
-                                Assistant CV
+                                {tCommon('tagline')}
                             </span>
                         </div>
                     </Link>
-                    <Button asChild variant="outline" className="hover:opacity-80 transition-all duration-300 focus-ring rounded-xl" style={{ borderColor: "var(--earth-gold)", color: "var(--earth-primary)" }}>
-                        <Link href="/app">
-                            <ArrowLeft className="w-4 h-4 mr-2" />
-                            Retour à l'app
-                        </Link>
-                    </Button>
+                    <div className="flex items-center gap-4">
+                        <LanguageSwitcher />
+                        <Button asChild variant="outline" className="hover:opacity-80 transition-all duration-300 focus-ring rounded-xl" style={{ borderColor: "var(--earth-gold)", color: "var(--earth-primary)" }}>
+                            <Link href="/app">
+                                <ArrowLeft className="w-4 h-4 mr-2" />
+                                {tNav('app')}
+                            </Link>
+                        </Button>
+                    </div>
                 </div>
             </header>
 
@@ -34,9 +42,9 @@ export default function SettingsPage(): React.JSX.Element {
             <main className="container mx-auto px-6 py-12">
                 <div className="max-w-4xl mx-auto">
                     <div className="text-center mb-12 animate-fade-in-up">
-                        <h1 className="text-4xl font-bold mb-6 heading-gradient" style={{ fontFamily: "var(--font-heading)" }}>Paramètres</h1>
+                        <h1 className="text-4xl font-bold mb-6 heading-gradient" style={{ fontFamily: "var(--font-heading)" }}>{tNav('settings')}</h1>
                         <p className="text-xl" style={{ color: "var(--earth-text-secondary)" }}>
-                            Informations sur l'application
+                            {t('title')}
                         </p>
                     </div>
 

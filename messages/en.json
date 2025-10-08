@@ -1,0 +1,194 @@
+{
+  "common": {
+    "appName": "CV Assist",
+    "tagline": "CV Assistant",
+    "version": "Version 0.1.0",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish",
+    "retry": "Retry",
+    "close": "Close"
+  },
+  "navigation": {
+    "home": "Home",
+    "app": "Application",
+    "settings": "Settings",
+    "info": "Info"
+  },
+  "home": {
+    "mvpBadge": "MVP - Elegant & Earthy Interface",
+    "hero": {
+      "title": "Your modern",
+      "titleHighlight": " CV assistant",
+      "subtitle": "Modern and intuitive interface for managing your resumes.\nBuilt with the latest web technologies for an optimal experience.",
+      "cta": "See Demo"
+    },
+    "features": {
+      "modern": {
+        "title": "Modern Interface",
+        "description": "Clean design with shadcn/ui and Tailwind CSS"
+      },
+      "nextjs": {
+        "title": "Next.js 15",
+        "description": "App Router, TypeScript and modern optimizations"
+      },
+      "extensible": {
+        "title": "Extensible",
+        "description": "Architecture ready for future features"
+      }
+    },
+    "footer": {
+      "description": "Modern interface for resume analysis. Built with the latest web technologies.",
+      "navigation": "Navigation",
+      "technologies": "Technologies",
+      "madeWith": "Made with",
+      "portfolioProject": "• MVP Portfolio Project",
+      "status": "Status: Development"
+    }
+  },
+  "upload": {
+    "title": "Upload Your Resume",
+    "subtitle": "Start by uploading your resume in PDF format",
+    "dropzone": "Drag and drop your resume here, or click to select",
+    "fileTypes": "PDF only (max 10 MB)",
+    "exampleCv": "Use Example Resume",
+    "uploading": "Uploading...",
+    "extracting": "Extracting text...",
+    "success": "Resume uploaded successfully",
+    "error": "Error during upload",
+    "fileInfo": "{pages} page(s) • {size}",
+    "preview": "Extracted Text Preview"
+  },
+  "analyze": {
+    "title": "Analyze Resume",
+    "subtitle": "Add the job description to get personalized suggestions",
+    "jobDescriptionLabel": "Job Description",
+    "jobDescriptionPlaceholder": "Paste the full job description here...",
+    "cvPreviewLabel": "Your Resume Preview",
+    "analyzing": "Analyzing...",
+    "analyzeButton": "Start Analysis",
+    "error": "Error during analysis",
+    "success": "Analysis complete",
+    "rateLimitError": "Rate limit reached. Retry in {minutes} minutes.",
+    "quotaError": "Quota exceeded. Contact administrator.",
+    "tooLongError": "Resume or description is too long."
+  },
+  "results": {
+    "title": "Analysis Results",
+    "subtitle": "Here are the suggestions to improve your resume",
+    "score": "Overall Score",
+    "improvementPotential": "Improvement Potential",
+    "summary": "Summary",
+    "strengths": "Strengths",
+    "weaknesses": "Weaknesses",
+    "suggestions": "Suggestions",
+    "missingSkills": "Missing Skills",
+    "jobMatch": "Job Match",
+    "technicalMatch": "Technical Skills",
+    "experienceMatch": "Experience",
+    "softSkillsMatch": "Soft Skills",
+    "detailedMetrics": "Detailed Metrics",
+    "metrics": {
+      "experience": "Experience",
+      "education": "Education",
+      "softSkills": "Soft Skills",
+      "technicalSkills": "Technical Skills"
+    },
+    "noSuggestions": "No suggestions for this filter.",
+    "copySuccess": "Copied to clipboard",
+    "downloadPdf": "Download PDF"
+  },
+  "suggestions": {
+    "types": {
+      "add": "Add",
+      "remove": "Remove",
+      "improve": "Improve",
+      "rewrite": "Rewrite",
+      "correct": "Correct"
+    },
+    "priorities": {
+      "critique": "Critical",
+      "important": "Important",
+      "recommandé": "Recommended",
+      "optionnel": "Optional"
+    },
+    "filterByType": "Filter by action type",
+    "allTypes": "All",
+    "section": "Section",
+    "priority": "Priority",
+    "rationale": "Why",
+    "impact": "Impact",
+    "replacement": "Suggestion",
+    "location": "Location in PDF",
+    "position": "Position"
+  },
+  "pdf": {
+    "preview": {
+      "title": "Analyzed Resume Preview",
+      "subtitle": "View the original PDF and pinpoint areas to improve.",
+      "toggleAnnotations": "Hide Annotations",
+      "showAnnotations": "Show Annotations",
+      "openPdf": "Open PDF",
+      "loading": "Loading PDF...",
+      "error": "Error loading PDF",
+      "page": "Page {number}",
+      "approximatePosition": "Approximate position for some suggestions",
+      "confidence": {
+        "exact": "Exact",
+        "partial": "Partial",
+        "fallback": "Approximate"
+      }
+    },
+    "navigation": {
+      "title": "Quick Navigation",
+      "previous": "Previous",
+      "next": "Next",
+      "reset": "Reset",
+      "current": "Suggestion {current} of {total}",
+      "ready": "{total} suggestions ready to explore"
+    },
+    "suggestions": {
+      "title": "Targeted Suggestions ({count})",
+      "excerpt": "Located Excerpt"
+    }
+  },
+  "settings": {
+    "title": "Application Information",
+    "about": "About",
+    "version": "Version",
+    "technologies": "Technologies Used",
+    "features": "Features",
+    "limits": "Current Limitations",
+    "rateLimit": "Rate limit: 5 analyses per month",
+    "noDatabase": "No persistent storage (ephemeral data)",
+    "frenchOnly": "French interface only (i18n coming soon)"
+  },
+  "errors": {
+    "generic": "An error occurred",
+    "network": "Network error. Check your connection.",
+    "upload": {
+      "noFile": "No file provided",
+      "invalidType": "Unsupported file type. Accepted format: PDF",
+      "tooLarge": "File too large. Maximum size: 10MB",
+      "noText": "Unable to extract text from PDF. Verify the file contains text.",
+      "processing": "Error processing PDF file"
+    },
+    "analysis": {
+      "required": "Resume and job description required",
+      "cvTooShort": "Resume seems too short",
+      "jobTooShort": "Job description seems too short",
+      "tooLong": "Resume or job posting is too long. Reduce the size.",
+      "quotaExceeded": "Quota exceeded or rate limit reached.",
+      "rateLimitExceeded": "Too many requests. Please retry in a few minutes.",
+      "invalidResponse": "Unexpected model response. Please try again.",
+      "apiKeyError": "Check OPENAI_API_KEY.",
+      "modelUnavailable": "Model unavailable. Retry later or switch to fallback.",
+      "responseTooLarge": "AI response exceeded 4000 completion tokens. Reduce resume size or suggestions, or retry."
+    }
+  }
+}
