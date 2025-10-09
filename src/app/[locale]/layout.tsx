@@ -41,7 +41,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
 
   // Validate locale
-  if (!routing.locales.includes(locale as any)) {
+  if (!routing.locales.includes(locale as 'fr' | 'en')) {
     notFound();
   }
 

@@ -1,6 +1,7 @@
 import { describe, expect, it, jest } from '@jest/globals'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import Link from 'next/link'
 import { Button } from '../button'
 
 describe('Button Component', () => {
@@ -75,7 +76,7 @@ describe('Button Component', () => {
     it('should render as a different element when asChild is true', () => {
         render(
             <Button asChild>
-                <a href="/test">Link Button</a>
+                <Link href="/test">Link Button</Link>
             </Button>
         )
 
